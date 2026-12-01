@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nayoncodex.github.io/AURIX-MUSIC-PLAYER/sitemap.xml
