@@ -70,6 +70,10 @@ class MusicService : Service() {
     private var currentDuration: Long = 0L
     private var currentPosition: Long = 0L
     private var isPlaying: Boolean = false
+    // Set when playback was paused because audio focus was lost; only
+    // then may AUDIOFOCUS_GAIN resume playback. Without this, gaining
+    // focus unconditionally resumed audio the user had paused.
+    private var pausedByFocusLoss: Boolean = false
     private var artworkBitmap: Bitmap? = null
 
     // ---------- Lifecycle ----------
@@ -354,20 +358,28 @@ class MusicService : Service() {
     private fun onAudioFocusChange(focus: Int) {
         when (focus) {
             AudioManager.AUDIOFOCUS_LOSS -> {
+                pausedByFocusLoss = isPlaying
                 isPlaying = false
                 updatePlaybackState()
                 notifyPluginAction(MusicPlugin.ACTION_PAUSE)
             }
             AudioManager.AUDIOFOCUS_LOSS_TRANSIENT,
             AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> {
+                pausedByFocusLoss = isPlaying
                 isPlaying = false
                 updatePlaybackState()
                 notifyPluginAction(MusicPlugin.ACTION_PAUSE)
             }
             AudioManager.AUDIOFOCUS_GAIN -> {
-                isPlaying = true
-                updatePlaybackState()
-                notifyPluginAction(MusicPlugin.ACTION_PLAY)
+                // Only resume if focus loss was what paused us. If the
+                // user paused manually, gaining focus must not restart
+                // playback on its own.
+                if (pausedByFocusLoss) {
+                    pausedByFocusLoss = false
+                    isPlaying = true
+                    updatePlaybackState()
+                    notifyPluginAction(MusicPlugin.ACTION_PLAY)
+                }
             }
         }
     }

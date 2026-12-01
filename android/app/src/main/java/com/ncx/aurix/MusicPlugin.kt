@@ -49,6 +49,12 @@ import com.getcapacitor.annotation.PermissionCallback
         Permission(
             alias = "notifications",
             strings = [Manifest.permission.POST_NOTIFICATIONS]
+        ),
+        Permission(
+            // API 29-32: READ_EXTERNAL_STORAGE is a runtime permission
+            // (minSdk 29). Declared in the manifest with maxSdkVersion 32.
+            alias = "storage",
+            strings = [Manifest.permission.READ_EXTERNAL_STORAGE]
         )
     ]
 )
@@ -160,27 +166,36 @@ class MusicPlugin : Plugin() {
 
     /**
      * Request the audio-read permission at runtime. On Android 13+
-     * this is READ_MEDIA_AUDIO. On older versions it's a no-op
-     * (READ_EXTERNAL_STORAGE is granted at install time on API ≤ 28
-     * but we declare it via the manifest maxSdk attribute).
+     * this is READ_MEDIA_AUDIO. On API 29-32 it is READ_EXTERNAL_STORAGE,
+     * which is a runtime permission (minSdk is 29) — it must be requested
+     * via the "storage" alias, not assumed granted.
      */
     @PluginMethod
     fun requestAudioPermission(call: PluginCall) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-            // No runtime permission needed for audio on API < 33
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (getPermissionState("audio") == PermissionState.GRANTED) {
+                call.resolve(JSObject().put("granted", true))
+                return
+            }
+            requestAllPermissions(call, "audioPermissionCallback")
+            return
+        }
+        if (getPermissionState("storage") == PermissionState.GRANTED) {
             call.resolve(JSObject().put("granted", true))
             return
         }
-        if (getPermissionState("audio") == PermissionState.GRANTED) {
-            call.resolve(JSObject().put("granted", true))
-            return
-        }
-        requestAllPermissions(call, "audioPermissionCallback")
+        requestAllPermissions(call, "storagePermissionCallback")
     }
 
     @PermissionCallback
     fun audioPermissionCallback(call: PluginCall) {
         val granted = getPermissionState("audio") == PermissionState.GRANTED
+        call.resolve(JSObject().put("granted", granted))
+    }
+
+    @PermissionCallback
+    fun storagePermissionCallback(call: PluginCall) {
+        val granted = getPermissionState("storage") == PermissionState.GRANTED
         call.resolve(JSObject().put("granted", granted))
     }
 
@@ -211,7 +226,11 @@ class MusicPlugin : Plugin() {
             ContextCompat.checkSelfPermission(
                 getContext(), Manifest.permission.READ_MEDIA_AUDIO
             ) == PackageManager.PERMISSION_GRANTED
-        } else true
+        } else {
+            ContextCompat.checkSelfPermission(
+                getContext(), Manifest.permission.READ_EXTERNAL_STORAGE
+            ) == PackageManager.PERMISSION_GRANTED
+        }
         call.resolve(JSObject().put("granted", granted))
     }
 
@@ -235,6 +254,15 @@ class MusicPlugin : Plugin() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val granted = ContextCompat.checkSelfPermission(
                 getContext(), Manifest.permission.READ_MEDIA_AUDIO
+            ) == PackageManager.PERMISSION_GRANTED
+            if (!granted) {
+                call.resolve(JSObject().put("songs", JSArray()).put("count", 0).put("error", "permission-denied"))
+                return
+            }
+        } else {
+            // API 29-32: MediaStore reads need READ_EXTERNAL_STORAGE.
+            val granted = ContextCompat.checkSelfPermission(
+                getContext(), Manifest.permission.READ_EXTERNAL_STORAGE
             ) == PackageManager.PERMISSION_GRANTED
             if (!granted) {
                 call.resolve(JSObject().put("songs", JSArray()).put("count", 0).put("error", "permission-denied"))

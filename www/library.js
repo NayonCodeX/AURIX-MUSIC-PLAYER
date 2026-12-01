@@ -128,7 +128,9 @@
     let pathArg, directoryArg;
     if (typeof spec === "string") {
       pathArg = spec;
-      directoryArg = Cap.Filesystem.Directory && Cap.Filesystem.Directory.ExternalStorage;
+      // Filesystem.Directory is not exposed on the plugin proxy, so use
+      // the enum value as a string literal (see app.js fallback scanner).
+      directoryArg = "EXTERNAL_STORAGE";
     } else if (spec && typeof spec === "object") {
       pathArg = spec.path || "";
       directoryArg = spec.directory;

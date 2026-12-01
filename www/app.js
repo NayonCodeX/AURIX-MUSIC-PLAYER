@@ -182,7 +182,15 @@
   /** Fallback: scan common paths via the Capacitor Filesystem plugin. */
   async function scanLibraryFilesystemFallback() {
     const Filesystem = Cap.Filesystem;
-    const Directory = (Filesystem && Filesystem.Directory) || {};
+    // NOTE: Capacitor's Filesystem.Directory enum is NOT exposed on the
+    // plugin proxy — Filesystem.Directory is always undefined — so the
+    // fallback scanner used to skip every folder and always report
+    // "No music found". The enum values are plain strings, so define
+    // them as string literals and use them directly.
+    const Directory = {
+      ExternalStorage: "EXTERNAL_STORAGE",
+      External: "EXTERNAL",
+    };
     const dirs = [
       // Internal shared storage (primary)
       { dir: Directory.ExternalStorage, path: "Music" },
