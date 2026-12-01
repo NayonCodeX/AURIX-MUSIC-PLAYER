@@ -523,6 +523,27 @@
     });
   }
 
+  // -------------- About / credit sheet --------------
+  // Plain-DOM open/close (no UI-helper dependency) so the credit sheet
+  // works even where ui.js is not loaded.
+  function openAboutSheet() {
+    const menu = $("songSheet");
+    if (menu) menu.hidden = true;
+    $("sheetBackdrop").hidden = false;
+    const sheet = $("aboutSheet");
+    sheet.hidden = false;
+    sheet.classList.remove("closing");
+  }
+  function closeAboutSheet() {
+    const sheet = $("aboutSheet");
+    sheet.classList.add("closing");
+    setTimeout(() => {
+      sheet.hidden = true;
+      sheet.classList.remove("closing");
+      $("sheetBackdrop").hidden = true;
+    }, 220);
+  }
+
   // -------------- Now Playing --------------
   function openNowPlaying() {
     if (!Player.getCurrentSong()) return;
@@ -586,10 +607,25 @@
     Cap.toast("Will play next: " + song.title);
   }
 
+  // Back control for filtered song lists (album/artist/folder/playlist/
+  // custom lists): without it the songs list stayed filtered with no way
+  // back except waiting or re-rendering.
+  function prependBackRow(list) {
+    const back = UI.el("button", { class: "btn btn-ghost back-row", type: "button" });
+    back.textContent = "\u2190 All Songs";
+    back.addEventListener("click", () => {
+      renderSongs();
+      switchTab("songs");
+      showView("library");
+    });
+    list.appendChild(back);
+  }
+
   function openAlbumView(album) {
     // Simple: filter songs list to this album and switch to songs tab
     const list = $("songsList");
     UI.clear(list);
+    prependBackRow(list);
     const currentId = Player.getCurrentSong() ? Player.getCurrentSong().id : null;
     album.songs.forEach(s => {
       list.appendChild(UI.songRow(s, {
@@ -600,16 +636,13 @@
     });
     switchTab("songs");
     showView("library");
-    // Replace back behavior temporarily
-    document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
     Cap.toast("Viewing album: " + album.name);
-    // Render a back chip
-    setTimeout(() => { renderSongs(); document.querySelector('.chip[data-tab="songs"]').classList.add("active"); }, 60000);
   }
 
   function openArtistView(artist) {
     const list = $("songsList");
     UI.clear(list);
+    prependBackRow(list);
     const currentId = Player.getCurrentSong() ? Player.getCurrentSong().id : null;
     artist.songs.forEach(s => {
       list.appendChild(UI.songRow(s, {
@@ -620,13 +653,13 @@
     });
     switchTab("songs");
     showView("library");
-    document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
     Cap.toast("Viewing artist: " + artist.name);
   }
 
   function openFolderView(folder) {
     const list = $("songsList");
     UI.clear(list);
+    prependBackRow(list);
     const currentId = Player.getCurrentSong() ? Player.getCurrentSong().id : null;
     folder.songs.forEach(s => {
       list.appendChild(UI.songRow(s, {
@@ -637,13 +670,13 @@
     });
     switchTab("songs");
     showView("library");
-    document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
     Cap.toast("Viewing folder: " + folder.name);
   }
 
   function openPlaylistView(pl) {
     const list = $("songsList");
     UI.clear(list);
+    prependBackRow(list);
     if (!pl.songs.length) {
       UI.empty(list, "Empty playlist", "Add songs to this playlist from any song's menu.");
     } else {
@@ -659,7 +692,6 @@
     }
     switchTab("songs");
     showView("library");
-    document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
     Cap.toast("Viewing playlist: " + pl.name);
   }
 
@@ -672,7 +704,11 @@
     // Show mini player without auto-playing
     Player.audioEl.src = song.uri;
     Player.audioEl.load();
-    try { Player.audioEl.currentTime = last.position || 0; } catch (_) {}
+    // Setting currentTime before metadata loads is dropped by real browsers
+    // (InvalidStateError), so retry once metadata arrives.
+    const applyPosition = () => { try { Player.audioEl.currentTime = last.position || 0; } catch (_) {} };
+    Player.audioEl.addEventListener("loadedmetadata", applyPosition, { once: true });
+    applyPosition();
     updateMiniPlayer(song, false);
     updateNowPlayingArt();
   }
@@ -839,7 +875,7 @@
         { ic: '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M17.6 6.4A8 8 0 1 0 20 12h-2a6 6 0 1 1-1.8-4.2L13 11h7V4l-2.4 2.4Z"/></svg>',
           t: "Rescan Library", s: "Find new music files", action: rescan },
         { ic: '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2 4 6v6c0 5 3.4 9.5 8 10 4.6-.5 8-5 8-10V6l-8-4Z"/></svg>',
-          t: "About AURIX", s: "v1.0.0 • NCX", action: () => Cap.toast("AURIX Music Player v1.0.0 • NCX / NayonCodeX") }
+          t: "About AURIX", s: "v1.0.1", action: () => { openAboutSheet(); return false; } }
       ];
       items.forEach(it => {
         const row = UI.el("button", { class: "sheet-row" });
@@ -848,7 +884,7 @@
         const textWrap = UI.el("div", {}, UI.el("div", { class: "row-t" }, it.t));
         if (it.s) textWrap.appendChild(UI.el("div", { class: "row-s" }, it.s));
         row.appendChild(icWrap); row.appendChild(textWrap);
-        row.addEventListener("click", () => { it.action(); UI.closeSheet(); });
+        row.addEventListener("click", () => { const keepOpen = it.action(); if (keepOpen !== false) UI.closeSheet(); });
         list.appendChild(row);
       });
       UI.openSheet("songSheet");
@@ -899,6 +935,11 @@
       b.addEventListener("click", UI.closeSheet);
     });
     $("sheetBackdrop").addEventListener("click", UI.closeSheet);
+    // About sheet: own close button + backdrop (plain-DOM handlers)
+    $("aboutCloseBtn").addEventListener("click", closeAboutSheet);
+    $("sheetBackdrop").addEventListener("click", () => {
+      if (!$("aboutSheet").hidden) closeAboutSheet();
+    });
 
     // Mini player
     $("mpArt").addEventListener("click", openNowPlaying);
@@ -1001,6 +1042,7 @@
   function openCustomList(title, songs) {
     const list = $("songsList");
     UI.clear(list);
+    prependBackRow(list);
     if (!songs.length) {
       UI.empty(list, "Nothing here yet", "Songs you play will appear here.");
     } else {
@@ -1015,7 +1057,6 @@
     }
     switchTab("songs");
     showView("library");
-    document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
     Cap.toast(title);
   }
 

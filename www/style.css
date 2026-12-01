@@ -1,6 +1,6 @@
 /* ============================================================
    AURIX MUSIC PLAYER — Premium Dark Theme
-   NCX / NayonCodeX  •  v1.0.0
+   NayonCodeX  •  v1.0.1
    Palette: deep black + navy base, neon purple + blue accents
    ============================================================ */
 
@@ -299,6 +299,14 @@ svg { display: block; }
    Song List
    ============================================================ */
 .list-group { display: flex; flex-direction: column; gap: 4px; }
+.back-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: flex-start;
+  margin-bottom: 10px;
+}
+
 .song-row {
   display: flex; align-items: center; gap: 12px;
   padding: 10px 12px;
@@ -842,6 +850,24 @@ svg { display: block; }
 }
 .sheet-input:focus { border-color: var(--accent-purple); box-shadow: 0 0 0 3px rgba(167,139,250,0.18); }
 .sheet-cancel { width: 100%; margin-top: 6px; }
+
+/* Credit: visible footer in the Library view + About sheet */
+.app-credit {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-3);
+  padding: 18px 16px 28px;
+  margin: 8px 0 0;
+}
+.app-credit a { color: var(--accent-purple); text-decoration: none; }
+.app-credit a:hover { text-decoration: underline; }
+.about-credit { text-align: center; padding: 4px 0 10px; }
+.about-credit-name { font-size: 16px; font-weight: 700; color: var(--text-1); margin: 0 0 6px; }
+.about-credit-links { margin: 0 0 10px; font-size: 14px; }
+.about-credit-links a { color: var(--accent-purple); text-decoration: none; margin: 0 4px; }
+.about-credit-links a:hover { text-decoration: underline; }
+.about-credit-note { font-size: 12px; color: var(--text-3); margin: 0; }
+#aboutCloseBtn { width: 100%; margin-top: 6px; }
 
 /* ============================================================
    Toast

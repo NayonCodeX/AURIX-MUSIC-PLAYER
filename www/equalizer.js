@@ -86,9 +86,11 @@
   }
 
   function setBand(i, gainDb) {
-    if (!filters[i]) return;
+    if (i < 0 || i >= BAND_FREQS.length) return;
+    // Always remember the value; apply to the live filter only if the
+    // audio graph has been built (buildGraph() reads bands[]).
     bands[i] = gainDb;
-    filters[i].gain.value = gainDb;
+    if (filters[i]) filters[i].gain.value = gainDb;
   }
 
   function applyPreset(name) {

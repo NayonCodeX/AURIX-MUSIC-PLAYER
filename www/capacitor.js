@@ -104,10 +104,10 @@
       }
       // Fallback: rewrite file:// → http://localhost/_capacitor_file_/
       if (typeof uri === "string" && uri.startsWith("file://")) {
-        return uri.replace(/^file:\/\//, "https://localhost/_capacitor_file_/").replace(/%20/g, " ");
+        return uri.replace(/^file:\/\//, "https://localhost/_capacitor_file_/");
       }
       if (typeof uri === "string" && uri.startsWith("content://")) {
-        return uri.replace(/^content:\/\//, "https://localhost/_capacitor_content_/").replace(/%20/g, " ");
+        return uri.replace(/^content:\/\//, "https://localhost/_capacitor_content_/");
       }
       return uri;
     }

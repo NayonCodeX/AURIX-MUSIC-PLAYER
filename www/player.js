@@ -71,12 +71,18 @@
   // -------------- Queue management --------------
   function setQueue(songIds, startIndex) {
     originalOrder = songIds.slice();
+    const startId = (typeof startIndex === "number" && startIndex >= 0)
+      ? songIds[startIndex]
+      : songIds[0];
     if (shuffle) {
       queue = shuffleArray(songIds.slice());
     } else {
       queue = songIds.slice();
     }
-    queueIndex = (typeof startIndex === "number" && startIndex >= 0) ? startIndex : 0;
+    // queueIndex must point at the requested song in the (possibly shuffled)
+    // queue, not at its position in the original order.
+    queueIndex = (startId !== undefined) ? queue.indexOf(startId) : 0;
+    if (queueIndex < 0) queueIndex = 0;
     emit("queue", { queue, queueIndex });
   }
 
@@ -92,6 +98,17 @@
   function setShuffle(on) {
     if (on === shuffle) return;
     shuffle = on;
+    const currentId = queue[queueIndex];
+    if (currentId == null) {
+      // No current song (empty queue or nothing started yet): just reorder,
+      // never fabricate an entry.
+      queue = on ? shuffleArray(queue.slice()) : originalOrder.slice();
+      queueIndex = queue.length ? 0 : -1;
+      emit("queue", { queue, queueIndex });
+      emit("shuffle", shuffle);
+      saveSettings();
+      return;
+    }
     if (on) {
       // Re-shuffle but keep current song at position 0
       const currentId = queue[queueIndex];

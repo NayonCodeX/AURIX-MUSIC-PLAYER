@@ -4,13 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#070713">
-  <meta name="description" content="AURIX Music Player - Music Beyond Limits. Premium offline music player by NCX (NayonCodeX).">
+  <meta name="description" content="AURIX Music Player by Nayon Ahamed (NayonCodeX) — premium offline music player. Music beyond limits: play local music, playlists, equalizer and more, free with no account.">
+  <meta name="keywords" content="aurix, aurix music player, music player, offline music player, mp3 player, equalizer, playlists, Nayon Ahamed, NayonCodeX">
+  <meta name="author" content="Nayon Ahamed — NayonCodeX">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nayoncodex.github.io/AURIX-MUSIC-PLAYER/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AURIX Music Player">
+  <meta property="og:description" content="Premium offline music player by Nayon Ahamed (NayonCodeX). Music beyond limits — play local music, playlists and equalizer, free with no account.">
+  <meta property="og:url" content="https://nayoncodex.github.io/AURIX-MUSIC-PLAYER/">
+  <meta property="og:site_name" content="AURIX Music Player">
+  <meta property="og:image" content="https://nayoncodex.github.io/AURIX-MUSIC-PLAYER/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AURIX Music Player — Music Beyond Limits by Nayon Ahamed">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AURIX Music Player">
+  <meta name="twitter:description" content="Premium offline music player by Nayon Ahamed (NayonCodeX). Music beyond limits, free with no account.">
+  <meta name="twitter:image" content="https://nayoncodex.github.io/AURIX-MUSIC-PLAYER/og-image.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="format-detection" content="telephone=no">
   <meta name="msapplication-tap-highlight" content="no">
-  <title>AURIX Music Player</title>
+  <title>AURIX Music Player by Nayon Ahamed</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/png" href="assets/img/icon.png">
 </head>
@@ -38,7 +55,7 @@
       <div class="boot-loader"><span></span></div>
     </div>
     <button id="grantPermissionBtn" class="btn btn-primary boot-cta" hidden>Grant Music Access</button>
-    <p class="boot-foot">NCX • NayonCodeX • v1.0.1</p>
+    <p class="boot-foot">NayonCodeX • v1.0.1</p>
   </div>
 
   <!-- ===== Main App Shell ===== -->
@@ -113,6 +130,8 @@
         </div>
         <div class="list-group" id="playlistsList"></div>
       </section>
+
+      <p class="app-credit">Made by <strong>Nayon Ahamed</strong> · <a href="https://github.com/NayonCodeX">GitHub</a> · <a href="https://facebook.com/NayonAhamedOfficial">Facebook</a></p>
     </main>
 
     <!-- Quick Access Strip -->
@@ -283,6 +302,18 @@
       <div class="sheet-title">Add to playlist</div>
       <div class="sheet-list" id="addToPlaylistList"></div>
       <button class="btn btn-ghost sheet-cancel">Cancel</button>
+    </div>
+
+    <!-- Bottom sheet: about / credit -->
+    <div class="sheet" id="aboutSheet" hidden>
+      <div class="sheet-handle"></div>
+      <div class="sheet-title">About AURIX</div>
+      <div class="about-credit">
+        <p class="about-credit-name">Made by Nayon Ahamed</p>
+        <p class="about-credit-links"><a href="https://github.com/NayonCodeX">GitHub</a> <span aria-hidden="true">•</span> <a href="https://facebook.com/NayonAhamedOfficial">Facebook</a></p>
+        <p class="about-credit-note">AURIX Music Player v1.0.1 • Music Beyond Limits</p>
+      </div>
+      <button class="btn btn-ghost" id="aboutCloseBtn" type="button">Close</button>
     </div>
 
     <!-- Toast -->
