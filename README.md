@@ -1,27 +1,48 @@
 # 🎧 AURIX MUSIC PLAYER
 
+
 ### **MUSIC BEYOND LIMITS**
 
-A premium, offline music player for Android — built under the **NCX (NayonCodeX)** brand. AURIX plays the audio files already on your device. No streaming, no accounts, no ads, no internet required.
+
+A premium, offline music player for Android — built by **Nayon Ahamed — [NayonCodeX](https://github.com/NayonCodeX)**. AURIX plays the audio files already on your device. No streaming, no accounts, no ads, no internet required.
+
+## 🌐 Live Demo
+
+**[Try the AURIX web preview live](https://nayoncodex.github.io/AURIX-MUSIC-PLAYER/)** — the web UI runs in your browser via GitHub Pages. The full player (background playback, lock-screen controls) runs on Android — see Build & Installation below.
+
+## ⬇️ Download
+
+**[⬇️ Download AURIX (ZIP)](https://github.com/NayonCodeX/AURIX-MUSIC-PLAYER/archive/refs/heads/main.zip)** — one click, the whole project downloads as a ZIP file. Unzip it and follow the build steps below to install the Android APK.
+
+Or on GitHub: click the green **Code** button → **Download ZIP**.
 
 ---
 
 ## ✨ About AURIX
 
+
 AURIX is a complete, production-quality offline music player. It pairs a hand-built premium web UI (HTML/CSS/JavaScript) with native Android integration (Capacitor + Kotlin) for background playback, lock-screen controls, notification media buttons, and audio focus handling.
 
+
 - **App Name**: AURIX Music Player
-- **Brand**: NCX / NayonCodeX
+
 - **Developer**: Nayon Ahamed
+
 - **Package**: `com.ncx.aurix`
+
 - **Version**: `1.0.0`
+
 - **Tagline**: *Music Beyond Limits*
+
 - **Platform**: Android 10+ (API 29+)
+
 - **License**: MIT
+
 
 ---
 
 ## 🚀 Features
+
 
 | # | Feature | Status |
 |---|---------|--------|
@@ -45,19 +66,24 @@ AURIX is a complete, production-quality offline music player. It pairs a hand-bu
 | 18 | No advertisements | ✅ |
 | 19 | Minimal permissions only | ✅ |
 
+
 **Bonus**: Most-played view, audio focus handling, wake-lock for continuous playback, hardware-accelerated Web Audio API equalizer, animated now-playing visualizer.
+
 
 ---
 
 ## 🛠️ Technology Stack
 
+
 ### Web UI (`www/`)
+
 - HTML5 + CSS3 (custom premium theme, no frameworks)
 - Vanilla JavaScript (modular: `capacitor.js`, `storage.js`, `library.js`, `player.js`, `equalizer.js`, `ui.js`, `app.js`)
 - Web Audio API for the equalizer
 - W3C MediaSession API (used as a web fallback)
 
 ### Native Android (`android/app/src/main/java/com/ncx/aurix/`)
+
 - Kotlin (`MainActivity.kt`, `MusicService.kt`, `MusicPlugin.kt`)
 - Capacitor 7 (web→native bridge)
 - Android `MediaSession` for system-level media integration
@@ -69,14 +95,17 @@ AURIX is a complete, production-quality offline music player. It pairs a hand-bu
 - Preferences plugin for persistent library state
 
 ### Build & CI
+
 - Gradle 8.11 + Android Gradle Plugin 8.7.2
 - Android SDK 35 (compile & target), API 29 (min)
 - Kotlin 1.9.25
 - GitHub Actions (workflow: `.github/workflows/android.yml`)
 
+
 ---
 
 ## 📁 Project Structure
+
 
 ```
 AURIX-MUSIC-PLAYER/
@@ -115,13 +144,17 @@ AURIX-MUSIC-PLAYER/
 ├── .gitignore
 ├── LICENSE
 └── README.md                        # This file
+
 ```
+
 
 ---
 
 ## 🔧 Build & Installation
 
+
 ### Option A: Download the APK from GitHub Actions
+
 
 1. Push your changes to the `main` branch of the GitHub repository.
 2. Open the repo on GitHub → **Actions** tab.
@@ -130,7 +163,9 @@ AURIX-MUSIC-PLAYER/
 5. Unzip the artifact to get `app-debug.apk`.
 6. On your Android 10+ phone, allow "Install unknown apps" for your file manager, then tap the APK to install.
 
+
 ### Option B: Build the APK locally
+
 
 **Prerequisites**:
 - Android Studio (or Android SDK + JDK 17)
@@ -157,11 +192,13 @@ chmod +x gradlew        # Linux/macOS only
 ls app/build/outputs/apk/debug/app-debug.apk
 ```
 
+
 Install on a connected device:
 
 ```bash
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
+
 
 ### Option C: Open in Android Studio
 
@@ -171,11 +208,14 @@ npx cap sync android
 npx cap open android
 ```
 
+
 Android Studio opens; press ▶ Run to install on a connected device.
+
 
 ---
 
 ## 🎵 Using the App
+
 
 1. **First launch**: Tap **Grant Music Access** to allow AURIX to read audio files in your Music / Downloads folders.
 2. **Scan**: AURIX scans `/sdcard/Music`, `/sdcard/Download/Music`, `/sdcard/Downloads/Music`, `/sdcard/Downloads`, `/sdcard/Audiobooks` recursively and indexes all supported audio files.
@@ -193,9 +233,11 @@ Android Studio opens; press ▶ Run to install on a connected device.
 
 (depending on the codec support of your device's WebView)
 
+
 ---
 
 ## 🔐 Permissions
+
 
 AURIX requests only the minimum permissions required to play your music.
 
@@ -211,9 +253,11 @@ AURIX requests only the minimum permissions required to play your music.
 
 **AURIX does NOT collect, send, or store any personal data.** All your library data, playlists, and favorites are stored locally on your device via Capacitor Preferences. There is no analytics, no telemetry, no third-party SDK beyond Capacitor itself.
 
+
 ---
 
 ## 🧪 Local Development (Web Preview)
+
 
 You can run the web UI in a desktop browser for development (no Android needed). Native-only features (foreground service, MediaSession notifications) will be no-ops or fall back to W3C MediaSession.
 
@@ -225,6 +269,7 @@ python3 -m http.server 8000
 
 # Use the file picker to add songs manually
 ```
+
 
 ---
 
@@ -258,28 +303,23 @@ python3 -m http.server 8000
 
 ---
 
-## 👨‍💻 Developer
-
-### **NAYON AHAMED**
-
-Founder & Developer of NCX
-
-`NCX — NayonCodeX`
-
----
-
 ## 📋 Project Information
 
 | Details | Information |
 | --- | --- |
 | App Name | AURIX Music Player |
 | Developer | Nayon Ahamed |
-| Brand | NCX |
 | Version | 1.0.0 |
 | Platform | Android 10+ |
 | Mode | Offline |
 | License | MIT |
 | Repository | https://github.com/NayonCodeX/AURIX-MUSIC-PLAYER |
+
+---
+
+## 👤 Author
+
+Made by Nayon Ahamed — [NayonCodeX](https://github.com/NayonCodeX) — [Facebook](https://facebook.com/NayonAhamedOfficial)
 
 ---
 
@@ -290,8 +330,6 @@ Released under the MIT License. See [LICENSE](./LICENSE) for the full text.
 AURIX does not bundle any copyrighted music. The app plays only files that you already own and place on your device.
 
 ---
-
-### ⚡ POWERED BY NCX
 
 **MUSIC BEYOND LIMITS**
 
