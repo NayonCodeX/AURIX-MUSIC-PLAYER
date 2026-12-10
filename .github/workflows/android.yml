@@ -3,12 +3,16 @@ name: AURIX Android APK Build
 # Builds the AURIX Music Player debug APK on every push to main,
 # on every PR, and on manual dispatch. The APK is uploaded as a
 # GitHub Actions artifact that you can download from the run page.
+# When a GitHub Release is published, the APK is also attached to
+# that release as AURIX-<tag>-debug.apk.
 
 on:
   push:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  release:
+    types: [published]
   workflow_dispatch:
 
 # Cancel any superseded run on the same ref
@@ -17,7 +21,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -84,6 +88,16 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
           if-no-files-found: error
+
+      - name: Rename APK for release
+        if: github.event_name == 'release'
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk "AURIX-${{ github.ref_name }}-debug.apk"
+
+      - name: Upload APK to release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: AURIX-${{ github.ref_name }}-debug.apk
 
       - name: Upload build reports (on failure)
         if: failure()
