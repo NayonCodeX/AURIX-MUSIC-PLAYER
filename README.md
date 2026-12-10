@@ -12,9 +12,17 @@ A premium, offline music player for Android — built by **Nayon Ahamed — [Nay
 
 ## ⬇️ Download
 
+**[⬇️ Download AURIX v1.0.2 APK (direct install)](https://github.com/NayonCodeX/AURIX-MUSIC-PLAYER/releases/download/v1.0.2/AURIX-v1.0.2-debug.apk)** — download on your Android phone, tap the file and install. If prompted, allow "Install unknown apps" for your file manager.
+
 **[⬇️ Download AURIX (ZIP)](https://github.com/NayonCodeX/AURIX-MUSIC-PLAYER/archive/refs/heads/main.zip)** — one click, the whole project downloads as a ZIP file. Unzip it and follow the build steps below to install the Android APK.
 
 Or on GitHub: click the green **Code** button → **Download ZIP**.
+
+## ✨ What's new in v1.0.2
+
+- 📲 **PWA install** — the web player is now installable: open the live demo in Chrome → Add to Home Screen, and AURIX launches like an app, with the app shell available offline.
+- 🔢 Version bump to 1.0.2 (versionCode 3).
+- 📖 README refreshed with a direct APK download link.
 
 ---
 
@@ -30,7 +38,7 @@ AURIX is a complete, production-quality offline music player. It pairs a hand-bu
 
 - **Package**: `com.ncx.aurix`
 
-- **Version**: `1.0.0`
+- **Version**: `1.0.2`
 
 - **Tagline**: *Music Beyond Limits*
 
@@ -309,7 +317,7 @@ python3 -m http.server 8000
 | --- | --- |
 | App Name | AURIX Music Player |
 | Developer | Nayon Ahamed |
-| Version | 1.0.0 |
+| Version | 1.0.2 |
 | Platform | Android 10+ |
 | Mode | Offline |
 | License | MIT |

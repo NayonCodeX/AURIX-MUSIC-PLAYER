@@ -875,7 +875,7 @@
         { ic: '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M17.6 6.4A8 8 0 1 0 20 12h-2a6 6 0 1 1-1.8-4.2L13 11h7V4l-2.4 2.4Z"/></svg>',
           t: "Rescan Library", s: "Find new music files", action: rescan },
         { ic: '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2 4 6v6c0 5 3.4 9.5 8 10 4.6-.5 8-5 8-10V6l-8-4Z"/></svg>',
-          t: "About AURIX", s: "v1.0.1", action: () => { openAboutSheet(); return false; } }
+          t: "About AURIX", s: "v1.0.2", action: () => { openAboutSheet(); return false; } }
       ];
       items.forEach(it => {
         const row = UI.el("button", { class: "sheet-row" });

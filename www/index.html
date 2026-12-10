@@ -30,6 +30,8 @@
   <title>AURIX Music Player by Nayon Ahamed</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/png" href="assets/img/icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/img/icon-512.png">
 </head>
 <body class="theme-dark">
 
@@ -55,7 +57,7 @@
       <div class="boot-loader"><span></span></div>
     </div>
     <button id="grantPermissionBtn" class="btn btn-primary boot-cta" hidden>Grant Music Access</button>
-    <p class="boot-foot">NayonCodeX • v1.0.1</p>
+    <p class="boot-foot">NayonCodeX • v1.0.2</p>
   </div>
 
   <!-- ===== Main App Shell ===== -->
@@ -311,7 +313,7 @@
       <div class="about-credit">
         <p class="about-credit-name">Made by Nayon Ahamed</p>
         <p class="about-credit-links"><a href="https://github.com/NayonCodeX">GitHub</a> <span aria-hidden="true">•</span> <a href="https://facebook.com/NayonAhamedOfficial">Facebook</a></p>
-        <p class="about-credit-note">AURIX Music Player v1.0.1 • Music Beyond Limits</p>
+        <p class="about-credit-note">AURIX Music Player v1.0.2 • Music Beyond Limits</p>
       </div>
       <button class="btn btn-ghost" id="aboutCloseBtn" type="button">Close</button>
     </div>
@@ -331,5 +333,14 @@
   <script src="equalizer.js" defer></script>
   <script src="ui.js" defer></script>
   <script src="app.js" defer></script>
+
+  <!-- PWA: register the service worker so the player installs on phones -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>
